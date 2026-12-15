@@ -582,6 +582,51 @@ a.contact__card:hover { background: rgba(255,255,255,.14); }
 .tile__quote { margin: 0 0 24px; padding: 16px 0 0; border-top: 1px solid var(--c-border); font-size: 15px; font-weight: 700; line-height: 1.5; }
 .tile__quote cite { display: block; margin-top: 10px; font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--c-muted); }
 
+/* ---------- Галерия от проектите ---------- */
+.gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.gallery__card {
+  display: flex; flex-direction: column; height: 100%;
+  background: var(--c-white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.gallery__card:hover, .gallery__card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.gallery__card:focus-visible { outline: 3px solid var(--c-primary-deep); outline-offset: 3px; }
+.gallery__media { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--c-bg-light); overflow: hidden; }
+.gallery__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.gallery__card:hover .gallery__media img { transform: scale(1.04); }
+.gallery__count {
+  position: absolute; right: 12px; bottom: 12px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(36, 65, 95, .85); color: var(--c-white); font-size: 13px; font-weight: 700;
+}
+.gallery__body { display: block; padding: 18px 22px 22px; }
+.gallery__body strong { display: block; font-size: 17px; line-height: 1.35; }
+.gallery__body small { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--c-muted); }
+
+/* ---------- Преглед на снимки (lightbox) ---------- */
+.lightbox {
+  width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 24px 84px;
+  border: 0; background: transparent; color: var(--c-white);
+  display: none; align-items: center; justify-content: center;
+}
+.lightbox[open] { display: flex; }
+.lightbox::backdrop { background: rgba(15, 28, 42, .92); }
+.lightbox__figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; max-height: 100%; }
+.lightbox__img { max-width: 100%; max-height: calc(100vh - 110px); width: auto; height: auto; border-radius: var(--radius-sm); box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }
+.lightbox__caption { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 15px; text-align: center; }
+.lightbox__counter { color: var(--c-primary); font-weight: 600; }
+.lightbox__close, .lightbox__nav {
+  position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: var(--c-white); cursor: pointer;
+  transition: background .2s ease;
+}
+.lightbox__close:hover, .lightbox__nav:hover { background: rgba(255, 255, 255, .25); }
+.lightbox__close .ico, .lightbox__nav .ico { width: 26px; height: 26px; }
+.lightbox__close { top: 18px; right: 18px; }
+.lightbox__nav { top: 50%; transform: translateY(-50%); }
+.lightbox__nav--prev { left: 18px; }
+.lightbox__nav--next { right: 18px; }
+.lightbox__nav[hidden] { display: none; }
+
 /* ---------- Back to top ---------- */
 .to-top {
   position: fixed; right: 28px; bottom: 28px; z-index: 40;
@@ -646,6 +691,7 @@ a.contact__card:hover { background: rgba(255,255,255,.14); }
   .footer__brand { grid-column: 1 / -1; }
   .section__header { flex-direction: column; align-items: flex-start; }
   .testimonials { columns: 1; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 18px; }
 }
 
 @media (max-width: 640px) {
@@ -683,4 +729,10 @@ a.contact__card:hover { background: rgba(255,255,255,.14); }
   .benefit { font-size: 18px; padding: 8px 16px; }
   .footer__inner { grid-template-columns: 1fr; gap: 32px; }
   .to-top { right: 16px; bottom: 16px; width: 48px; height: 48px; }
+  .gallery { grid-template-columns: 1fr; }
+  .lightbox { padding: 72px 12px 84px; }
+  .lightbox__img { max-height: calc(100vh - 190px); }
+  .lightbox__nav { top: auto; bottom: 18px; transform: none; }
+  .lightbox__nav--prev { left: calc(50% - 64px); }
+  .lightbox__nav--next { right: calc(50% - 64px); }
 }
